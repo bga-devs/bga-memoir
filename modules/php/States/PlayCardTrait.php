@@ -275,7 +275,7 @@ trait PlayCardTrait
       Globals::setDistributedCards($list);
       // push card in overlord distributed cards list of player to be able to display them in UI
       $card = Cards::distribute($commander, $cardId, $sectionId);
-      $card->setExtraDatas('subsection', $sectionId);
+      $card->setExtraDatas('subSection', $sectionId);
       // update UI in subSection
       Notifications::distributeCard($commander, $card, $sectionId); 
     }
@@ -398,21 +398,21 @@ trait PlayCardTrait
     $this->checkAction('actPlayCard');
     Globals::incActionCount();
     $player = Players::getCurrent();
-    if (Globals::isOverlord()) {
-      $args = $this->argsOverlordPlayCard($player);
-    }
+    $args = $this->argsOverlordPlayCard($player);
     // When card played, update distributed card list in Globals with played = true for this card to avoid being proposed again if several cards distributed
-    //var_dump('actOverlordPlayCard', $cardId);
+    
     // get card from distributed card list in Globals
     $list = Globals::getDistributedCards();
     $commander = Players::getActive()->getTeam()->getCommander();
     $teamId = $commander ->getTeam()-> getId();
     $listCard = $list[$teamId];
-    foreach ($listCard as $key => $card) {
-      //var_dump($key, $card);
+    $tmp =Cards::move($cardId, ['overlordInplay', $commander->getId()]);
+     foreach ($listCard as $key => $card) {
       if ($card['cardId'] == $cardId) {
-        $list[$teamId][$key]['played'] = true;
+        $list[$teamId][$key]['inplay'] = true;
+        $subSectionId = $card['subSection'];
         Globals::setDistributedCards($list);
+        $card = Cards::overlordPlay($commander, $cardId, $subSectionId);
         break;
       }
     }
@@ -457,8 +457,8 @@ trait PlayCardTrait
     }
 
     // Play the card
-    $card = Cards::play($player, $cardId, $sectionId);
-    $card->onPlay();
+    //$card = Cards::play($player, $cardId, $sectionId);
+    $card->onPlay(); // useful for counterattack card
     Notifications::playCard($player, $card);
     $nextState = $card->nextStateAfterPlay();
 

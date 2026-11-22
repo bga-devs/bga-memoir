@@ -206,6 +206,17 @@ class action_memoir extends APP_GameAction
     self::ajaxResponse();
   }
 
+  public function actSelectOverlordUnits()
+  {
+    self::setAjaxMode();
+    $unitIds = $this->getNumberList('unitIds');
+    $onTheMoveIds = $this->getNumberList('unitOnTheMoveIds');
+    $this->game->actSelectOverlordUnits($unitIds, $onTheMoveIds);
+    self::ajaxResponse();
+  }
+
+
+
   public function actOrderUnitsFinestHour()
   {
     self::setAjaxMode();

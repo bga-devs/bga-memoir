@@ -1264,12 +1264,65 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
       };
     },
 
+    makeOverlordUnitsSelectable(units, callback, checkCallback, className = 'selected', updateButtonCallback = null) {
+      this._selectedUnits = [];
+      this._selectableUnits = units;
+      this._checkCallbackForSelectingUnit = checkCallback;
+
+      Object.keys(units).forEach((unitId) => {
+        this.onClick('unit-' + unitId, () => {
+          let unitIndex = this._selectedUnits.findIndex((t) => t == unitId);
+          let selected = unitIndex !== -1; // Already selected ?
+          // Should we take the click into account ?
+          if (callback(unitId, this._selectableUnits[unitId], selected)) {
+            if (selected) {
+              this._selectedUnits.splice(unitIndex, 1);
+              // Ad-hoc case when a selected unit switch to "on the move" instead of completely unselected
+              if (className != 'activated' || !$('unit-' + unitId).classList.contains('onTheMove')) {
+                $('unit-' + unitId).classList.remove(className);
+              }
+            } else {
+              this._selectedUnits.push(unitId);
+              $('unit-' + unitId).classList.add(className);
+            }
+          }
+
+          if (updateButtonCallback) {
+            updateButtonCallback();
+          }
+
+          // Update unselectable units
+          let minFilling = this.getOverlordMinFillingOfSections();
+          Object.keys(this._selectableUnits).forEach((unitId) => {
+            let unitIndex = this._selectedUnits.findIndex((t) => t == unitId);
+            let selected = unitIndex !== -1; // Already selected ?
+            let selectable = checkCallback(unitId, this._selectableUnits[unitId], selected, minFilling);
+            $('unit-' + unitId).classList.toggle('unselectable', !selectable);
+          });
+        });
+      });
+
+      this.clearSelectedUnits = () => {
+        this._selectedUnits.forEach((unitId) => {
+          $('unit-' + unitId).classList.remove(className);
+        });
+        this._selectedUnits = [];
+
+        Object.keys(this._selectableUnits).forEach((unitId) => {
+          let selectable = this._checkCallbackForSelectingUnit(unitId, this._selectableUnits[unitId], false, []);
+          $('unit-' + unitId).classList.toggle('unselectable', !selectable);
+        });
+      };
+    },
+
     /**
      * getMinFillingOfSections: handle units that are on two sections
      */
     getMinFillingOfSections() {
       let fillings = [[0, 0, 0]];
+      console.log('getMinFillingOfSections', this._selectedUnits, this._selectableUnits);
       this._selectedUnits.forEach((unitId) => {
+        console.log('unitId', unitId, this._selectableUnits[unitId], this._selectableUnits[unitId].sections);
         if (!this._selectableUnits[unitId].sections) return;
         let t = [];
         this._selectableUnits[unitId].sections.forEach((section) => {
@@ -1281,9 +1334,11 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
         });
         fillings = t;
       });
+      console.log('fillings selected units', fillings);
 
       // Keep only compatible fillings
       let sections = this.getArgs().sections;
+      console.log('sections', sections, fillings);
       // For Pincer Move and standard game, remove fillings in center section
       const pincer_move = [2, 0, 2];
       if(sections){
@@ -1318,6 +1373,69 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
           minFilling[i] = Math.min(minFilling[i], filling[i]);
         }
       });
+      console.log('minFilling remaining sections', fillings, minFilling);
+      return minFilling;
+    },
+
+    getOverlordMinFillingOfSections() {
+      let fillings = [[0, 0, 0, 0, 0, 0]];
+      console.log('getOverlordMinFillingOfSections', this._selectedUnits, this._selectableUnits);
+      this._selectedUnits.forEach((unitId) => {
+        console.log('unitId', unitId, this._selectableUnits[unitId], this._selectableUnits[unitId].sections, this._selectableUnits[unitId].subSections);
+        if (!this._selectableUnits[unitId].subSections) return;
+        let t = [];
+        this._selectableUnits[unitId].subSections.forEach((section) => {
+          fillings.forEach((filling) => {
+            let newFilling = filling.slice();
+            newFilling[section]++;
+            t.push(newFilling);
+          });
+        });
+        fillings = t;
+      });
+      console.log('fillings selected units', fillings);
+
+      // Keep only compatible fillings
+      let sections = this.getArgs().sections;
+      console.log('sections', sections, fillings);
+      // For Pincer Move and standard game, remove fillings in center section
+      /*const pincer_move = [2, 0, 2];
+      if(sections){
+        if (sections.toString() == pincer_move.toString()) {
+          fillings = fillings.filter(
+            (filling) => (filling[1] == 0)
+          );
+        }
+      }*/
+
+      let marineCommand = this.getArgs().marineCommand || false;
+      if (sections) {
+        fillings = fillings.filter(
+          (filling) =>
+            (filling[0] <= sections[0] && filling[1] <= sections[1] && filling[2] <= sections[2] &&
+              filling[3] <= sections[3] && filling[4] <= sections[4] && filling[5] <= sections[5]) ||
+            (marineCommand &&
+              filling[0] <= sections[0] + 1 &&
+              filling[1] <= sections[1] &&
+              filling[2] <= sections[2]) ||
+            (marineCommand &&
+              filling[0] <= sections[0] &&
+              filling[1] <= sections[1] + 1 &&
+              filling[2] <= sections[2]) ||
+            (marineCommand && 
+              filling[0] <= sections[0] && 
+              filling[1] <= sections[1] && 
+              filling[2] <= sections[2] + 1),
+        );
+      }
+
+      let minFilling = [10, 10, 10, 10, 10, 10];
+      fillings.forEach((filling) => {
+        for (let i = 0; i < 6; i++) {
+          minFilling[i] = Math.min(minFilling[i], filling[i]);
+        }
+      });
+      console.log('minFilling remaining sections', fillings, minFilling);
       return minFilling;
     },
 

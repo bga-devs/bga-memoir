@@ -23,7 +23,7 @@ trait DrawCardsTrait
     } else { // standard case if a card was played continue
       // Discard played card
       $player = $player ?? Players::getActive();
-      $card = $player->getCardInPlay();
+      $card = Globals::isOverlord() ? $player->getOverlordCardInPlay() : $player->getCardInPlay();
 
       // Ambush card management
       $cards = Cards::getInPlayOfAll();
@@ -45,6 +45,23 @@ trait DrawCardsTrait
       $method = $card->getDrawMethod();
 
       Cards::discard($card);
+      // add card with status 'played' in Globals::distributedCards
+      if(Globals::isOverlord()) {
+        $list = Globals::getDistributedCards();
+        $teamId = $player ->getTeam()-> getId();
+        $listCard = $list[$teamId];
+        foreach ($listCard as $key => $ocard) {
+          
+          if ($ocard['cardId'] == $card->getId()) {
+            $list[$teamId][$key]['played'] = true;
+            $list[$teamId][$key]['inplay'] = false;
+            
+            Globals::setDistributedCards($list);
+            break;
+          }
+        }
+      }
+
       Notifications::discardCard($player, $card, false);
 
       if (($card->getType() == \CARD_FINEST_HOUR ||
@@ -54,6 +71,55 @@ trait DrawCardsTrait
         $n = Cards::reshuffle();
         Notifications::reshuffle($n);
       }
+
+      // To do jump to same player OverlordPlayCard state if still some cards distributed
+      if (Globals::isOverlord()) {
+        // Is there still some cards distributed to be played in overlord mode ?
+        $cardsOverlordDistributed = Cards::getCardsOverlordDistributed($player->getId());
+        if (count($cardsOverlordDistributed) > 0) {
+          $this->nextState('overlordPlayCard');
+          return;
+        } else {
+
+          $nDraw = 2; // by default
+          // TODO : to be changed if some card allow to draw more than 2 cards in case of Recon card
+          $teamId = $player ->getTeam()-> getId();
+          $distributedCards = Globals::getDistributedCards();
+          foreach ($distributedCards[$teamId] as $c) {
+            $card = Cards::get($c['cardId']);
+            if ($card->getType() == \CARD_RECON) {
+              $nDraw = 3;
+              break;
+            }            
+          }
+
+
+          // but not more than nbr of cards defined in scenario
+          $scenario = Globals::getScenario();
+          $info = $scenario['game_info'];
+          $teamId = $player ->getTeam()-> getId();
+
+          for($i = 1; $i <= 2; $i++) {
+            if ($info['side_player' . $i] == $teamId) {
+              $maxNCards = $info['cards_player' . $i];
+              break;
+            }
+          }
+          $nDraw = min($nDraw, $maxNCards - $player->getCards()->count());
+              
+          
+          $cards = Cards::draw($nDraw, ['hand', $player->getId()]);
+          if (is_null($cards)) {
+            return;
+          }
+          Notifications::drawCards($player, $cards);
+          Cards::cannotPlayAirPower($player);
+          $this->nextState('endRound');
+          return;
+        }
+      }
+
+      // else draw cards for overlord and go to next player turn
 
       if ($method['nKeep'] == $method['nDraw']) {
         $cards = Cards::draw($method['nDraw'], ['hand', $player->getId()]);

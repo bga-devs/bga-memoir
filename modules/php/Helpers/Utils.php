@@ -5,6 +5,7 @@ namespace M44\Helpers;
 use M44\Scenario;
 use M44\Managers\Players;
 use M44\Core\Globals;
+use M44\Managers\Units;
 
 
 abstract class Utils extends \APP_DbObject
@@ -138,7 +139,7 @@ abstract class Utils extends \APP_DbObject
     return $xy;
   }
 
-  public static function getSubSectionName($subSectionId)
+  public static function getSubSectionName(int $subSectionId)
   {
     $player = Players::getActive();
     $scenario = Globals::getScenario();
@@ -168,5 +169,22 @@ abstract class Utils extends \APP_DbObject
       6 => clienttranslate('Chief commander'),
       ];
     return $subSections[$subSectionId];
+  }
+
+  public static function getSubsections($x)
+  {
+    // return an array with the subsection from the x coordinate of the cell or the unit
+    $subSections = [];
+    if (Globals::isOverlord()) {
+      $mode = Scenario::getMode();
+      $sections = Units::$subSections[$mode];
+      for ($i = 0; $i < 6; $i++) {
+        if ($x >= $sections[$i] && $x <= $sections[$i + 1]) {
+          $subSections[] = $i;
+        }
+      }
+    }
+    
+    return $subSections;
   }
 }

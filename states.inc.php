@@ -478,7 +478,7 @@ $machinestates = [
     'description' => '',
     'type' => 'game',
     'action' => 'stDrawCard',
-    'transitions' => ['endRound' => ST_END_TURN, 'choice' => ST_DRAW_CHOICE],
+    'transitions' => ['endRound' => ST_END_TURN, 'choice' => ST_DRAW_CHOICE, 'overlordPlayCard' => ST_OVERLORD_PLAY_CARD],
   ],
 
   ST_DRAW_CHOICE => [
@@ -794,8 +794,8 @@ $machinestates = [
 
   ST_OVERLORD_SELECT_UNIT => [
     'name' => 'selectOverlordUnits',
-    'description' => clienttranslate('${actplayer} must select units in sections ${sections}'),
-    'descriptionmyturn' => clienttranslate('${you} must select units in sections ${sections}'),
+    'description' => clienttranslate('${actplayer} may order ${nTitle} unit(s) ${desc}'),
+    'descriptionmyturn' => clienttranslate('${you} may order ${nTitle} unit(s) ${desc}'),
     'type' => 'activeplayer',
     'args' => 'argsOverlordSelectUnits',
     'action' => 'stOverlordSelectUnits',

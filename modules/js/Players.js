@@ -52,9 +52,9 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
           // add cards distributed in overlord mode
           console.log('add overlord distributed cards for player', player.id, player.overlordDistributedCards);
           player.overlordDistributedCards.forEach((card) => {
-            subsectionId = card.extraDatas.subsection;
+            subsectionId = card.extraDatas.subsection ?? 0;  // to be confirmed for refresh phase error 
             if (subsectionId == 6) {
-               this.addCard(card, `in-play-${player.id}`);
+              this.addCard(card, `in-play-${player.id}`);
             } else {
               let pos = this.player_id == player.id ? 'bottom' : 'top'; // top or bottom board
               playerBottomTeam = this._bottomTeam == this.gamedatas.players[this.player_id].team; // first player is on bottom team or not (to reverse section order for bottom player)
@@ -573,10 +573,12 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
           this.addCard(n.args.card, `in-play-${n.args.player_id}`);
         }
       } else {
-        let pos = this.player_id == n.args.player_id ? 'bottom' : 'top'; // top or bottom board
-        playerBottomTeam = this._bottomTeam == this.gamedatas.players[this.player_id].team; // first player is on bottom team or not (to reverse section order for bottom player)
-        subsectionIdTmp = playerBottomTeam ? 5 - n.args.sectionId : n.args.sectionId;
-        subsectionId = pos == 'top' ? 5 - subsectionIdTmp : subsectionIdTmp // reverse section order for bottom player
+        let pos = this.player_id == n.args.player_id ? 'bottom' : 'top'; // top or bottom board orientation
+        side_player1 = this.gamedatas.scenario.game_info.side_player1;
+        // player1 is on reverse section order subsectionId = 5- n.args.sectionId whatever if he is on top or bottom board, then subsectionId is reversed for top board only
+        player1Team = side_player1 == this.gamedatas.players[this.player_id].team;
+        subsectionId = player1Team ? 5 - n.args.sectionId : n.args.sectionId;
+        //console.log('Check subsectionId', n.args.sectionId, subsectionId, pos, player1Team, side_player1, this.gamedatas.players[this.player_id].team );
         sectionNbr = Math.floor(subsectionId/2);
         console.log('slide card to section', n.args.sectionId, pos, `${pos}-subsection-${subsectionId}`, n.args.card.isOverlord2subsections);
 
@@ -619,6 +621,7 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
       $(`card-${cardId}`).classList.add('choice');
       this.addCancelStateBtn();
       playerBottomTeam = this._bottomTeam == this.gamedatas.players[this.player_id].team;
+      side_player1 = this.gamedatas.scenario.game_info.side_player1;
       let sections = 
         {
         0:_('Left Left'),
@@ -634,10 +637,10 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
         1:_('Center flank (both sections)'),
         2:_('Right flank (both sections)'),
       }
-      let sectionIds = !playerBottomTeam ? [0,1,2,3,4,5,6] : [5,4,3,2,1,0,6];
-         
+      let sectionIds = side_player1 == this.gamedatas.players[this.player_id].team ? [5,4,3,2,1,0,6] : [0,1,2,3,4,5,6];
+      console.log('Check sectionIds lists', sectionIds, playerBottomTeam, side_player1);   
       
-      console.log(this._bottomTeam, sections);
+      console.log('bottom_team', this._bottomTeam, sections);
       for (const [key, value] of Object.entries(sections)) {
         console.log('Check sectionId', key, args.selectedSubSections, sectionIds[key], !(args.selectedSubSections.includes(sectionIds[key])), args.sections.includes(sectionIds[key]) );
         if (!(args.selectedSubSections.includes(sectionIds[key])) && args.sections.includes(sectionIds[key])) {
@@ -651,6 +654,7 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
             );
             }
           } else {
+            console.log('Add button for sectionId', sections, sectionIds, key, sectionIds[key], value);
             this.addPrimaryActionButton(`btnSection-${key}`, value , 
             () => this.takeAction('actDistributeCards', { cardId : cardId, section : sectionIds[key], finished : false }, ),
             );

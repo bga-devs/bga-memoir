@@ -89,7 +89,15 @@ class Team extends \M44\Helpers\DB_Model
 
   public function getPlayerInCharge($section)
   {
-    $names = [
+    $names = Globals::isOverlord() ? [
+      0 => 'leftPId',
+      1 => 'leftPId',
+      2 => 'centralPId',
+      3 => 'centralPId',
+      4 => 'rightPId',
+      5 => 'rightPId',
+
+    ] : [
       0 => 'leftPId',
       1 => 'centralPId',
       2 => 'rightPId',

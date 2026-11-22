@@ -190,7 +190,8 @@ trait TurnTrait
       $this->nextState($transition, $player->getId());
     } else {
       // Activate commander in chief only
-      $this->nextState('distributeCards');
+      $player = $team->getCommander();
+      $this->nextState('distributeCards', $player->getId());
     }
   }
 }

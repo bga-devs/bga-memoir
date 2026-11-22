@@ -14,6 +14,7 @@ class SectionCard extends Card
   protected $subtitles = [];
   protected $texts = [];
   protected $sections = [];
+  protected $subSections = [];
   protected $nUnits = null;
   protected $nUnitsOnTheMove = null;
   protected $orderUnitsTitles = [];
@@ -54,6 +55,22 @@ class SectionCard extends Card
     }
 
     return $this->isCounterAttackMirror ? array_reverse($sections) : $sections;
+  }
+
+  public function getSubSections()
+  {
+    $subSections = [0, 0, 0, 0, 0, 0];
+    $subsectionId = $this->getExtraDatas('subSection');
+
+    if ($this->nUnits != null && empty($this->subSections)) {
+      if ($subsectionId < 6) {
+        $subSections[$subsectionId] = $this->nUnits;
+      }
+    } else {
+      $subSections = $this->subSections;
+    }
+
+    return $this->isCounterAttackMirror ? array_reverse($subSections) : $subSections;
   }
 
   public function getArgsOrderUnits()
@@ -104,6 +121,58 @@ class SectionCard extends Card
       'units' => $units,
       'marineCommand' => $marineCommand,
     ];
+  }
+
+  public function getArgsOverlordOrderUnits()
+  {
+    $player = $this->getPlayer();
+    $marineCommand = $player->isMarineCommand();
+    $side = $player->getTeam()->getId();
+    $flipped = ($side == Scenario::getTopTeam());
+
+    $units = new Collection();
+    $sectionId = $this->getExtraDatas('subSection');
+    if ($this->isCounterAttackMirror) {
+      $sectionId = $this->mirrorSection($sectionId);
+    }
+    
+    if ($sectionId != null) { // Only for cards that have Section like Infantry assault
+      if ($this->nUnits > 0 || $this->nUnitsOnTheMove > 0) {
+        // Filter units that cannot be activated before turn 'until turn' 
+        $unitstmp = $player->getUnitsInSubSection($sectionId);     
+        $unitstmp = $unitstmp->filter(function ($unit) {
+          return (!($unit -> getExtraDatas('cannotBeActivatedUntilTurn') >= Globals::getTurn()));
+        });        
+      $units = $units->merge($unitstmp->getPositions());
+      } 
+    } else {
+      foreach ($this->getSubSections() as $i => $unitsCount) {
+        if ($unitsCount > 0 || $this->nUnitsOnTheMove > 0) {
+          // Filter units that cannot be activated before turn 'until turn' 
+          $unitstmp = $player->getUnitsInSubSection($i);
+          $unitstmp = $unitstmp->filter(function ($unit) {
+            return (!($unit -> getExtraDatas('cannotBeActivatedUntilTurn') >= Globals::getTurn()));
+        });
+       
+        $units = $units->merge($unitstmp->getPositions());
+        }
+      }
+    }  // to be tested with a card that has subSections
+
+    $val = $this->isCounterAttackMirror ? 5 - $this->value : $this->value;
+    $nbUnits = $marineCommand ? $this->nUnits + 1 : $this->nUnits;
+    $nbOnTheMove =
+      $this->nUnitsOnTheMove == 0 ? 0 : ($marineCommand ? $this->nUnitsOnTheMove + 1 : $this->nUnitsOnTheMove);
+    return [
+      'i18n' => ['desc'],
+      'n' => $nbUnits,
+      'nTitle' => $nbUnits,
+      'nOnTheMove' => $nbOnTheMove,
+      'desc' => $this->getOrderUnitsTitle($val, $marineCommand),
+      'sections' => $this->getSubSections(),
+      'units' => $units,
+      'marineCommand' => $marineCommand,
+      ];
   }
 
   public function nextStateAfterPlay()
@@ -196,6 +265,7 @@ class SectionCard extends Card
     {
       $sections = $this->getSections();
       $flipped = ($side == Scenario::getTopTeam());
+      $subSections = [];
       foreach ($sections as $i => $n) {
         if ($n > 0) {
           $subSections[] = $flipped ?  (2 - $i) *2 : $i * 2;

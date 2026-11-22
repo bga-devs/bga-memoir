@@ -8,6 +8,7 @@ use M44\Managers\Players;
 use M44\Managers\Teams;
 use M44\Managers\Units;
 use M44\Managers\Tokens;
+use M44\Managers\Cards;
 use M44\Helpers\Utils;
 use M44\Board;
 use M44\Dice;
@@ -144,8 +145,8 @@ trait OrderUnitsTrait
   public function argsOverlordSelectUnits($player = null)
   {
     $player = $player ?? Players::getActive();
-    $card = $player->getCardInPlay(); // A affiner avec statut card played ou pas
-    $args = $card->getArgsOrderUnits();
+    $card = $player->getOverlordCardInPlay(); // il faut creer un statut card 'overlord_inplay' dans la table cards pour les cartes overlord jouées par le joueur
+    $args = $card->getArgsOverlordOrderUnits();
     $args['actionCount'] = Globals::getActionCount();
     return $args;
   }
@@ -154,17 +155,17 @@ trait OrderUnitsTrait
   {
     $player = $player ?? Players::getActive();
     $args = $this->argsOverlordSelectUnits($player);
-    $tmpSection = [0, 0, 0];
+    $tmpSubSection = [0, 0, 0, 0, 0, 0];
 
     if ($args['units']->count() <= $args['n']) {
       // Do the automatic selection only if sections constraints are ok
       if (isset($args['sections'])) {
-        $unitsPerSections = [0, 0, 0];
+        $unitsPerSections = [0, 0, 0, 0, 0, 0];
 
         // Start assigning unit with only one section, if possible
         foreach ($args['units'] as $unit) {
-          if (count($unit['sections']) == 1) {
-            $section = $unit['sections'][0];
+          if (count($unit['subSections']) == 1) {
+            $section = $unit['subSections'][0];
             if ($unitsPerSections[$section] == $args['sections'][$section]) {
               return;
             } else {
@@ -174,9 +175,9 @@ trait OrderUnitsTrait
         }
         // Now tru assigning unit with two sections where it fits
         foreach ($args['units'] as $unit) {
-          if (count($unit['sections']) > 1) {
-            $section1 = $unit['sections'][0];
-            $section2 = $unit['sections'][1];
+          if (count($unit['subSections']) > 1) {
+            $section1 = $unit['subSections'][0];
+            $section2 = $unit['subSections'][1];
             if ($unitsPerSections[$section1] < $args['sections'][$section1]) {
               $unitsPerSections[$section1]++;
             } elseif ($unitsPerSections[$section2] < $args['sections'][$section2]) {
@@ -188,11 +189,11 @@ trait OrderUnitsTrait
         }
       }
 
-      $this->actOrderUnits($args['units']->getIds(), [], true);
+      $this->actSelectOverlordUnits($args['units']->getIds(), [], true);
     }
   }
 
-  public function actSelectOverlordUnits($unitIds, $onTheMoveIds)
+  public function actSelectOverlordUnits($unitIds, $onTheMoveIds, $auto = false)
   {
     // Sanity checks
     $this->checkAction('actSelectOverlordUnits');
@@ -202,11 +203,18 @@ trait OrderUnitsTrait
     $sectionId = $args['section'] ?? null;
     $marineCommand = $args['marineCommand'] ?? false;
 
-    if (count($unitIds) > 1) {
+    /*if (count($unitIds) > 1) {
       throw new \BgaVisibleSystemException('You cannot select more than one unit. Should not happen');
     }
     if (count($onTheMoveIds) > 1) {
       throw new \BgaVisibleSystemException('You cannot select more than one on the move unit. Should not happen');
+    }*/
+
+     if (count($unitIds) > $args['n']) {
+      throw new \BgaVisibleSystemException('More units than authorized. Should not happen');
+    }
+    if (count($onTheMoveIds) > ($args['nOnTheMove'] ?? 0)) {
+      throw new \BgaVisibleSystemException('More on the move units than authorized. Should not happen');
     }
 
     if (count(array_diff($unitIds, $args['units']->getIds())) != 0) {
@@ -218,7 +226,8 @@ trait OrderUnitsTrait
     }
 
     // Flag the units as activated by the corresponding card
-    $card = $player->getCardInPlay();
+    $card = $player->getOverlordCardInPlay();
+
     foreach ($unitIds as $unitId) {
       Units::get($unitId)->activate($card);
     }

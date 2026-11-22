@@ -84,6 +84,7 @@ class Collection extends \ArrayObject
         'x' => $d['x'],
         'y' => $d['y'],
         'sections' => $d['sections'],
+        'subSections' => Utils::getSubsections($d['x']),
       ];
     });
   }

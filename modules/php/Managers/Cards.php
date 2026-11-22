@@ -96,7 +96,7 @@ class Cards extends \M44\Helpers\Pieces
 
   public static function getCardsOverlordDistributed($pId)
   {
-    return self::getInLocation(['overlord_distributed', $pId]);
+    return self::getInLocation(['overlordDistributed', $pId]);
   }
 
   /**
@@ -142,10 +142,20 @@ class Cards extends \M44\Helpers\Pieces
     return self::get($cardId);
   }
 
-  public static function distribute($commander, $cardId, $sectionId)
+  public static function distribute($commander, $cardId, $subSectionId)
   {
-   self::move($cardId, ['overlord_distributed', $commander->getId()]);
+   
+   $tmp = self::move($cardId, ['overlordDistributed', $commander->getId()]);
+   self::get($cardId)->setExtraDatas('subSection', $subSectionId);
    return self::get($cardId);
+  }
+
+  public static function overlordPlay($commander, $cardId, $subSectionId)
+  {
+    $tmp = self::move($cardId, ['overlordInplay', $commander->getId()]);
+    self::get($cardId)->setExtraDatas('subSection', $subSectionId);
+    $card = self::get($cardId);
+    return $card;
   }
 
   public static function draw($n, $location)

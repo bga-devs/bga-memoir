@@ -39,8 +39,11 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
       let selectedOnTheMove = unitIndex !== -1;
 
       if (!selected && !selectedOnTheMove) {
-        let minFilling = this.getMinFillingOfSections();
+        let minFilling = this.gamedatas.isOverlord ? 
+          this.getOverlordMinFillingOfSections() 
+          : this.getMinFillingOfSections();
         // If this unit can be selected without using "on the move", then go for it !
+        console.log('minFilling for isunitselectable', unitId, pos, selected, minFilling, this.isUnitSelectable(unitId, pos, selected, minFilling));
         if (this.isUnitSelectable(unitId, pos, selected, minFilling, true)) {
           return true;
         }
@@ -78,16 +81,30 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
       if (!sections) return true; // No section restriction => all good!
       let marineCommand = this.getArgs().marineCommand || false;
       let extra = false;
-      for (let i = 0; i < 3; i++) {
-        if (pos.sections.includes(i) && minFilling[i] < sections[i]) {
-          return true;
-        }
+      if (!this.gamedatas.isOverlord) {
+        for (let i = 0; i < 3; i++) {
+          if (pos.sections.includes(i) && minFilling[i] < sections[i]) {
+            return true;
+          }
 
-        if (minFilling[i] > sections[i]) {
+          if (minFilling[i] > sections[i]) {
           extra = true;
+          }
+        }
+      } else { // Overlord mode
+        for (let i = 0; i < 6; i++) {
+          console.log('checking section', i, pos.subSections, minFilling[i], sections[i]);
+
+          if (pos.subSections.includes(i) && minFilling[i] < sections[i]) {
+            return true;
+          }
+
+          if (minFilling[i] > sections[i]) {
+          extra = true;
+          }
+
         }
       }
-
       // Allow one extra unit
       if (!extra && marineCommand) {
         return true;
@@ -103,8 +120,37 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
       });
     },
 
-    onEnteringStateOverlordOrderUnits(args) {
+    updateOverlordOrderUnitsBtn() {
+      dojo.destroy('btnConfirmOrder');
+      if (this._selectedUnits.length > 0) {
+        this.addPrimaryActionButton('btnConfirmOrder', _('Confirm orders'), () => this.onClickConfirmOverlordOrders());
+      } else {
+        this.addDangerActionButton('btnConfirmOrder', _('Confirm no order and end your turn'), () =>
+          this.onClickConfirmOverlordOrders(),
+        );
+      }
+    },
+
+    onClickConfirmOverlordOrders() {
+      this.takeAction('actSelectOverlordUnits', {
+        unitIds: this._selectedUnits.join(';'),
+        unitOnTheMoveIds: this._selectedUnitsOnTheMove.join(';'),
+      });
+    },
+
+    onEnteringStateSelectOverlordUnits(args) {
+      this.removeClassNameOfCells('unselectableForAttacking');
       console.log('On entering Overlord Order State', args);
+      this.makeOverlordUnitsSelectable(
+        args.units,
+        this.onClickUnitToOrder.bind(this),
+        this.isUnitSelectable.bind(this),
+        'activated',
+        this.updateOverlordOrderUnitsBtn.bind(this),
+      );
+
+      this._selectedUnitsOnTheMove = [];
+      this.updateOverlordOrderUnitsBtn();
     },
 
     /////////////////////////////////

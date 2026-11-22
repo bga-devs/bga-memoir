@@ -77,7 +77,7 @@ trait AttackUnitsTrait
   {
     $player = $player ?? Players::getActive();
 
-    $card = $player->getCardInPlay();
+    $card = Globals::isOverlord() ? $player->getOverlordCardInPlay() : $player->getCardInPlay();
 
     $args = $card->getArgsAttackUnits();
     Utils::clearPaths($args['units']);
@@ -98,7 +98,7 @@ trait AttackUnitsTrait
     }
     $player = Players::getActive();
     
-    $card = $player->getCardInPlay();
+    $card = Globals::isOverlord() ? $player->getOverlordCardInPlay() : $player->getCardInPlay();
 
     $nextState = $card->nextStateAfterAttacks();
     $this->nextState($nextState);

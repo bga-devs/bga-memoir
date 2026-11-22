@@ -94,9 +94,15 @@ class Player extends \M44\Helpers\DB_Model
     return $card;
   }
 
+  public function getOverlordCardInPlay()
+  { 
+    return Cards::getInLocation(['overlordInplay', $this->id])->first();
+  }
+
+
   public function getCardsOverlordDistributed()
   {
-    return Cards::getInLocation(['overlord_distributed', $this->id]);
+    return Cards::getInLocation(['overlordDistributed', $this->id]);
   }
   
 
@@ -135,6 +141,16 @@ class Player extends \M44\Helpers\DB_Model
     }
     return Units::getInSection($this->team, $section);
   }
+
+  public function getUnitsInSubSection($subSection)
+  {
+    /*if (Scenario::getTopTeam() != $this->team && $subSection < 6) {
+      $subSection = 5 - $subSection;
+    }*/
+    return Units::getInSubSection($this->team, $subSection);
+  }
+
+  
 
   public function getUnitsBySections()
   {

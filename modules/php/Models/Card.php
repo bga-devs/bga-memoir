@@ -240,6 +240,14 @@ class Card extends \M44\Helpers\DB_Manager implements \JsonSerializable
     ];
   }
 
+  public function getArgsOverlordOrderUnits()
+  {
+    return [
+      'n' => '',
+      'desc' => '',
+    ];
+  }
+
   public function nextStateAfterOrder($unitIds, $onTheMoveIds)
   {
     return 'moveUnits';
@@ -357,8 +365,8 @@ class Card extends \M44\Helpers\DB_Manager implements \JsonSerializable
 
   public function mirrorSection($sectionId)
   {
-    $map = [0 => 2, 1 => 1, 2 => 0];
-    // TODO: overlord?
+    $map = Globals::isOverlord() ? [0 => 5, 1 => 4, 2 => 3, 3 => 2, 4 => 1, 5 => 0, 6 => 6] :
+      [0 => 2, 1 => 1, 2 => 0];
     return $map[$sectionId] ?? null;
   }
 }

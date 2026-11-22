@@ -38,9 +38,18 @@ class Units extends \M44\Helpers\Pieces
     $flipped = in_array($row['nation'], self::$nations[Scenario::getTopTeam()]);
     $sections = self::$sections[$mode];
     $row['sections'] = [];
-    for ($i = 0; $i < 3; $i++) {
-      if (($sections[$i] <= $row['x'] && $row['x'] <= $sections[$i + 1]) || $row['location'] == 'reserve') {
-        $row['sections'][] = $flipped ? 2 - $i : $i;
+    if (Globals::isOverlord()) {
+      $sections = self::$subSections[$mode];
+      for ($i = 0; $i < 6; $i++) {
+        if (($sections[$i] <= $row['x'] && $row['x'] <= $sections[$i + 1]) || $row['location'] == 'reserve') {
+          $row['sections'][] = $flipped ? $i : 5 - $i;
+        }
+      }
+    } else {
+      for ($i = 0; $i < 3; $i++) {
+        if (($sections[$i] <= $row['x'] && $row['x'] <= $sections[$i + 1]) || $row['location'] == 'reserve') {
+          $row['sections'][] = $flipped ? 2 - $i : $i;
+        }
       }
     }
 
@@ -85,7 +94,7 @@ class Units extends \M44\Helpers\Pieces
   ];
 
   public static $subSections = [
-    OVERLORD_DECK => [0, 7, 17, 25, 33, 41, 50],
+    OVERLORD_DECK => [0, 7, 17, 25, 33, 43, 50],
   ];
 
   public static function addSectionClause(&$q, $section)
@@ -93,6 +102,13 @@ class Units extends \M44\Helpers\Pieces
     $mode = Scenario::getMode();
     $sections = self::$sections[$mode];
     $q = $q->where('x', '>=', $sections[$section])->where('x', '<=', $sections[$section + 1]);
+  }
+
+  public static function addSubSectionClause(&$q, $subSection)
+  {
+    $mode = Scenario::getMode();
+    $subSections = self::$subSections[$mode];
+    $q = $q->where('x', '>=', $subSections[$subSection])->where('x', '<=', $subSections[$subSection + 1]);
   }
 
   public static function addAliveClause(&$q)
@@ -141,6 +157,18 @@ class Units extends \M44\Helpers\Pieces
     $query = self::getSelectQuery();
     self::addTeamClause($query, $side);
     self::addSectionClause($query, $section);
+    self::addAliveClause($query);
+    if (Globals::isCampaign()) {
+      $query = $query->orWhere('unit_location', 'reserve')->whereIn('nation', self::$nations[\strtoupper($side)]);
+    }
+    return $query->get();
+  }
+
+  public static function getInSubSection($side, $subSection)
+  {
+    $query = self::getSelectQuery();
+    self::addTeamClause($query, $side);
+    self::addSubSectionClause($query, $subSection);
     self::addAliveClause($query);
     if (Globals::isCampaign()) {
       $query = $query->orWhere('unit_location', 'reserve')->whereIn('nation', self::$nations[\strtoupper($side)]);

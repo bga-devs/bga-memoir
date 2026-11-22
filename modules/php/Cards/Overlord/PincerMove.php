@@ -11,5 +11,6 @@ class PincerMove extends \M44\Cards\Standard\PincerMove
       clienttranslate('Left OR Right'),
       clienttranslate('Order 2 Units in one section OR the other'),
     ];
+    $this->nUnits = 2;
   }
 }

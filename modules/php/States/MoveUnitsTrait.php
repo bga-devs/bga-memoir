@@ -18,7 +18,7 @@ trait MoveUnitsTrait
   public function argsMoveUnits($player = null, $clearPaths = true)
   {
     $player = $player ?? Players::getActive();
-    $card = $player->getCardInPlay();
+    $card = Globals::isOverlord() ? $player->getOverlordCardInPlay() : $player->getCardInPlay();
     $args = $card->getArgsMoveUnits();
     Utils::clearPaths($args['units'], $clearPaths);
     $args['lastUnitMoved'] = Globals::getUnitMoved();
