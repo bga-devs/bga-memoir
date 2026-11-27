@@ -9,6 +9,8 @@ use M44\Core\Game;
 
 class CounterAttack extends \M44\Models\Card
 {
+  protected static $copiedCache = [];
+
   public function __construct($row)
   {
     parent::__construct($row);
@@ -102,13 +104,22 @@ class CounterAttack extends \M44\Models\Card
         $rawCard['player_id'] = $locations[1] ?? null;
         $card = Cards::getInstance($rawCard['type'], $rawCard);
       } else {
-        $card = Cards::get($cardId); // FALLBACK CODE => TO REMOVE
-      }
-      $this->setExtraDatas('copiedCardType',$card->getExtraDatas('copiedCardType'));
-      if ($card->getType() == \CARD_COUNTER_ATTACK) {
-        $this->setExtraDatas('copiedCardType',$this->getExtraDatas('copiedCardType')); 
-      } else {
-        $this->setExtraDatas('copiedCardType', $card->getType());
+        
+        // getCopiedCard() runs for every targetable/reachable cell computation
+        // (via getActivationOCard()), so the copied card is read once per turn
+        // instead of once per call.
+        $key = Globals::getRound() . '-' . Globals::getTurn() . '-' . $this->getId() . '-' . $cardId;
+        if (!isset(self::$copiedCache[$key])) {
+          self::$copiedCache[$key] = Cards::get($cardId); // FALLBACK CODE => TO REMOVE
+        }
+        $card = self::$copiedCache[$key];
+        }
+     
+      $copiedType =
+        $card->getType() == \CARD_COUNTER_ATTACK ? $card->getExtraDatas('copiedCardType', false) : $card->getType();
+      // Only write when it changes: each write is an UPDATE plus an undo-log row
+      if ($this->getExtraDatas('copiedCardType', false) !== $copiedType) {
+        $this->setExtraDatas('copiedCardType', $copiedType);
       }
       $card->setCounterAttack($this->pId, $this->getId(), $this->isCounterAttackMirror);
       return $card;
