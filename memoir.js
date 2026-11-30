@@ -122,7 +122,6 @@ define([
 
     getSettingsConfig() {
       return {
-        confirmTurn: { type: 'pref', prefId: 103 },
         layout: {
           default: 0,
           name: _('Layout'),
@@ -182,7 +181,6 @@ define([
             },
           },
         },
-        autoPass: { type: 'pref', prefId: 150, local: true },
         unitSprite: {
           default: 0,
           name: _('Units sprite'),
@@ -251,8 +249,6 @@ define([
         this.addCard(gamedatas.discard, 'discard');
       }
 
-      let container = $('pagesection_options').querySelector('.pagesection');
-      dojo.place('<div id="local-prefs-container"></div>', container);
       this.inherited(arguments);
     },
 
@@ -446,7 +442,7 @@ define([
       //  let n = args.previousEngineChoices;
       //  let timer = Math.min(10 + 2 * n, 20);
       let timer = 10;
-      this.startActionTimer('btnConfirmTurn', timer, this.prefs[OPTION_CONFIRM].value);
+      this.startActionTimer('btnConfirmTurn', timer, this.bga.userPreferences.get(OPTION_CONFIRM));
     },
 
     clearPossible() {
@@ -487,7 +483,7 @@ define([
 
     /* This enable to inject translatable styled things to logs or action bar */
     /* @Override */
-    format_string_recursive(log, args) {
+    bgaFormatText(log, args) {
       try {
         if (log && args && !args.processed) {
           args.processed = true;
@@ -508,7 +504,7 @@ define([
         console.error(log, args, 'Exception thrown', e.stack);
       }
 
-      return this.inherited(arguments);
+      return { log, args };
     },
 
     ////////////////////////////////////
@@ -1379,9 +1375,18 @@ define([
     },
 
     lobbyFetchResult(filters) {
-      this.takeAction('actGetScenarios', { filters: JSON.stringify(filters), lock: false }).then((response) => {
-        let data = response.data;
-        this.lobbyDisplayScenarioList(data);
+      return new Promise((resolve, reject) => {
+        this.ajaxcall(
+          '/' + this.game_name + '/' + this.game_name + '/actGetScenarios.html',
+          { filters: JSON.stringify(filters), lock: false },
+          this,
+          (data) => {
+            resolve(data);
+            this.lobbyDisplayScenarioList(data.data);
+          },
+          (isError, message, code) => reject({ message, code }),
+          'get',
+        );
       });
     },
 

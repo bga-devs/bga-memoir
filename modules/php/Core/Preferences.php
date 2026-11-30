@@ -15,20 +15,6 @@ class Preferences extends \M44\Helpers\DB_Manager
     return $row;
   }
 
-  public static function getLocalPrefsData()
-  {
-    return [
-      OPTION_AUTO_PASS_ATTACK_REACT => [
-        'name' => clienttranslate('Auto-pass react if no Ambush in hand'),
-        'attribute' => 'auto-react',
-        'values' => [
-          OPTION_AUTO_OFF => ['name' => clienttranslate('Disabled')],
-          OPTION_AUTO_ON => ['name' => clienttranslate('Enabled')],
-        ],
-      ],
-    ];
-  }
-
   /*
    * Setup new game
    */
@@ -37,7 +23,7 @@ class Preferences extends \M44\Helpers\DB_Manager
     // Load user preferences
     include dirname(__FILE__) . '/../../../gameoptions.inc.php';
 
-    $preferences = $game_preferences + self::getLocalPrefsData();
+    $preferences = $game_preferences;
     $values = [];
     foreach ($preferences as $id => $data) {
       $defaultValue = $data['default'] ?? array_keys($data['values'])[0];
@@ -67,7 +53,7 @@ class Preferences extends \M44\Helpers\DB_Manager
     include dirname(__FILE__) . '/../../../gameoptions.inc.php';
 
     $playerIds = array_keys(Game::get()->loadPlayersBasicInfos());
-    $preferences = $game_preferences + self::getLocalPrefsData();
+    $preferences = $game_preferences;
     $values = [];
     foreach ($preferences as $id => $data) {
       $defaultValue = $data['default'] ?? array_keys($data['values'])[0];

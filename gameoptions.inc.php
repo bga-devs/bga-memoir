@@ -909,4 +909,12 @@ $game_preferences = [
       0 => ['name' => totranslate('Disabled')],
     ],
   ],
+  150 => [
+    'name' => totranslate('Auto-pass react if no Ambush in hand'),
+    'needReload' => false,
+    'values' => [
+      0 => ['name' => totranslate('Disabled')],
+      1 => ['name' => totranslate('Enabled')],
+    ],
+  ],
 ];

@@ -319,7 +319,6 @@ trait RoundTrait
       unset($datas['prefs']);
       unset($datas['discard']);
       unset($datas['canceledNotifIds']);
-      unset($datas['localPrefs']);
       Notifications::refreshInterface($datas);
     }*/
 
@@ -407,7 +406,6 @@ trait RoundTrait
       unset($datas['prefs']);
       unset($datas['discard']);
       unset($datas['canceledNotifIds']);
-      unset($datas['localPrefs']);
       Notifications::refreshInterface($datas);
     }
     Notifications::message(clienttranslate('Victory Event Roll'));

@@ -99,27 +99,22 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
      * Make an AJAX call with automatic lock
      */
     takeAction(action, data, check = true, checkLock = true) {
-      if (check && !this.checkAction(action)) return false;
       if (!check && checkLock && !this.checkLock()) return false;
 
       data = data || {};
+      let lock = true;
       if (data.lock === undefined) {
-        data.lock = true;
+        lock = true;
       } else if (data.lock === false) {
-        delete data.lock;
+        lock = false;
       }
-      let method = data.method === undefined ? 'get' : data.method;
-      return new Promise((resolve, reject) => {
-        this.ajaxcall(
-          '/' + this.game_name + '/' + this.game_name + '/' + action + '.html',
-          data,
-          this,
-          (data) => resolve(data),
-          (isError, message, code) => {
-            if (isError) reject(message, code);
-          },
-          method,
-        );
+      delete data.lock;
+      delete data.method;
+
+      return this.bga.actions.performAction(action, data, {
+        lock,
+        checkAction: check,
+        checkPossibleActions: false,
       });
     },
 
@@ -306,7 +301,7 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
      * Play a given sound that should be first added in the tpl file
      */
     playSound(sound, playNextMoveSound = true) {
-      playSound(sound);
+      this.bga.sounds.play(sound);
       playNextMoveSound && this.disableNextMoveSound();
     },
 
@@ -362,118 +357,24 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
       dojo.empty('restartAction');
     },
 
-    /*
-     * Preference polyfill
-     */
-    setPreferenceValue(number, newValue) {
-      var optionSel = 'option[value="' + newValue + '"]';
-      dojo
-        .query(
-          '#preference_control_' + number + ' > ' + optionSel + ', #preference_fontrol_' + number + ' > ' + optionSel,
-        )
-        .attr('selected', true);
-      var select = $('preference_control_' + number);
-      if (dojo.isIE) {
-        select.fireEvent('onchange');
-      } else {
-        var event = document.createEvent('HTMLEvents');
-        event.initEvent('change', false, true);
-        select.dispatchEvent(event);
-      }
-    },
-
     initPreferencesObserver() {
-      dojo.query('.preference_control, preference_fontrol').on('change', (e) => {
-        var match = e.target.id.match(/^preference_[fc]ontrol_(\d+)$/);
-        if (!match) {
-          return;
+      this.bga.userPreferences.onChange = (pref, newValue) => {
+        if (Number(pref) === 150) {
+          $('ebd-body').setAttribute('data-auto-react', newValue);
         }
-        var pref = match[1];
-        var newValue = e.target.value;
-        this.prefs[pref].value = newValue;
-        if (this.prefs[pref].attribute) {
-          $('ebd-body').setAttribute('data-' + this.prefs[pref].attribute, newValue);
-        }
-
-        $('preference_control_' + pref).value = newValue;
-        if ($('preference_fontrol_' + pref)) {
-          $('preference_fontrol_' + pref).value = newValue;
-        }
-        data = { pref: pref, lock: false, value: newValue, player: this.player_id };
-        this.takeAction('actChangePref', data, false, false);
         this.onPreferenceChange(pref, newValue);
-      });
-    },
-
-    checkPreferencesConsistency(backPrefs) {
-      backPrefs.forEach((prefInfo) => {
-        let pref = prefInfo.pref_id;
-        if (this.prefs[pref] != undefined && this.prefs[pref].value != prefInfo.pref_value) {
-          data = { pref: pref, lock: false, value: this.prefs[pref].value, player: this.player_id };
-          this.takeAction('actChangePref', data, false, false);
-        }
-      });
+      };
     },
 
     onPreferenceChange(pref, newValue) {},
 
     // Init preferences will setup local preference and put the corresponding data-attribute on overall-content div if needed
     initPreferences() {
-      // Attach data attribute on overall-content div
-      Object.keys(this.prefs).forEach((prefId) => {
-        let pref = this.prefs[prefId];
-        if (pref.attribute) {
-          $('ebd-body').setAttribute('data-' + pref.attribute, pref.value);
-        }
-      });
-
-      if (!this.isReadOnly() && this.gamedatas.localPrefs) {
-        // Create local prefs
-        Object.keys(this.gamedatas.localPrefs).forEach((prefId) => {
-          let pref = this.gamedatas.localPrefs[prefId];
-          pref.id = prefId;
-          let selectedValue = this.gamedatas.prefs.find((pref2) => pref2.pref_id == pref.id).pref_value;
-          pref.value = selectedValue;
-          this.prefs[prefId] = pref;
-          if (pref.attribute) {
-            $('ebd-body').setAttribute('data-' + pref.attribute, selectedValue);
-          }
-          this.place('tplPreferenceSelect', pref, 'local-prefs-container');
-        });
-      }
+      $('ebd-body').setAttribute('data-auto-react', this.bga.userPreferences.get(150));
 
       this.initPreferencesObserver();
-      if (!this.isReadOnly()) {
-        this.checkPreferencesConsistency(this.gamedatas.prefs);
-      }
 
       this.setupSettings();
-    },
-
-    tplPreferenceSelect(pref) {
-      let values = Object.keys(pref.values)
-        .map(
-          (val) =>
-            `<option value='${val}' ${pref.value == val ? 'selected="selected"' : ''}>${_(
-              pref.values[val].name,
-            )}</option>`,
-        )
-        .join('');
-
-      return `
-        <div class="preference_choice">
-          <div class="row-data row-data-large">
-            <div class="row-label">${_(pref.name)}</div>
-            <div class="row-value">
-              <select id="preference_control_${
-                pref.id
-              }" class="preference_control game_local_preference_control" style="display: block;">
-                ${values}
-              </select>
-            </div>
-          </div>
-        </div>
-      `;
     },
 
     onPreferenceChange(pref, newValue) {},
@@ -490,16 +391,6 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
       this._settingsConfig = this.getSettingsConfig();
       Object.keys(this._settingsConfig).forEach((settingName) => {
         let config = this._settingsConfig[settingName];
-        if (config.type == 'pref') {
-          if (config.local == true && this.isReadOnly()) {
-            return;
-          }
-          // Pref type => just move the user pref around
-          if ($('preference_control_' + config.prefId)) {
-            dojo.place($('preference_control_' + config.prefId).parentNode.parentNode, container);
-          }
-          return;
-        }
 
         let suffix = settingName.charAt(0).toUpperCase() + settingName.slice(1);
         let value = this.getConfig(this.game_name + suffix, config.default);
@@ -572,7 +463,7 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
             <div class="row-value">
               <select id="setting-${
                 setting.id
-              }" class="preference_control game_local_preference_control" style="display: block;">
+              }" style="display: block;">
                 ${values}
               </select>
             </div>
@@ -843,7 +734,7 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
     /*
      * Overwrite to allow to more player coloration than player_name and player_name2
      */
-    format_string_recursive(log, args) {
+    bgaFormatText(log, args) {
       try {
         if (log && args) {
           //          if (args.msgYou && args.player_id == this.player_id) log = args.msgYou;
@@ -859,7 +750,7 @@ define(['dojo', 'dojo/_base/declare', g_gamethemeurl + 'modules/js/vendor/nouisl
         console.error(log, args, 'Exception thrown', e.stack);
       }
 
-      return this.inherited(arguments);
+      return { log, args };
     },
 
     place(tplMethodName, object, container) {

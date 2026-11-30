@@ -85,7 +85,7 @@ trait AmbushTrait
 
     // If player has autoskip and no ambush in hand => pass
     $player = Players::getActive();
-    if ($player->getPref(\OPTION_AUTO_PASS_ATTACK_REACT) == \OPTION_AUTO_ON) {
+    if ($this->bga->userPreferences->get($player->getId(), \OPTION_AUTO_PASS_ATTACK_REACT) == \OPTION_AUTO_ON) {
       if (empty($args['_private']['active']['cards'])) {
         $this->actPassAmbush(true);
       }

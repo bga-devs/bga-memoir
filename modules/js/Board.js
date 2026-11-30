@@ -209,7 +209,7 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
         this.addTooltip('m44-summary-settings-showAll', '', _('Show all the summary cards relevant to this scenario'));
 
         dojo.connect($('m44-react-settings'), 'click', () => {
-          this.setPreferenceValue(150, 1 - this.prefs[150].value);
+          this.bga.userPreferences.set(150, 1 - this.bga.userPreferences.get(150));
         });
         this.addTooltip(
           `m44-react-settings`,

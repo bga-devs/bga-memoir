@@ -110,7 +110,6 @@ class memoir extends Table
     $scenario = Scenario::get();
     $campaign = Globals::isCampaign() ? Globals::getCampaign() : null;
     return [
-      'localPrefs' => Preferences::getLocalPrefsData(),
       'prefs' => Preferences::getUiData($pId),
       'players' => Players::getUiData($pId),
       'board' => Board::getUiData(),

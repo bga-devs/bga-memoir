@@ -506,7 +506,7 @@ define(['dojo', 'dojo/_base/declare'], (dojo, declare) => {
         this.changePageTitle('nooption');
         this.addDangerActionButton('btnPassAmbush', _('Pass'), () => this.takeAction('actPassAmbush'));
         this.addDangerActionButton('btnPassAmbushDontAskMeAgain', _('Auto-pass'), () => {
-          this.setPreferenceValue(150, 1);
+          this.bga.userPreferences.set(150, 1);
           this.takeAction('actPassAmbush');
         });
         this.addSecondaryActionButton(

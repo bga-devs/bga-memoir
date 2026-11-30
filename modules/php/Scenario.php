@@ -307,7 +307,6 @@ class Scenario extends \APP_DbObject
       unset($datas['prefs']);
       unset($datas['discard']);
       unset($datas['canceledNotifIds']);
-      unset($datas['localPrefs']);
       Notifications::refreshInterface($datas);
     }
 
