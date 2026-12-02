@@ -104,9 +104,13 @@ class memoir extends Table
   /*
    * getAllDatas:
    */
-  public function getAllDatas($pId = null)
+  public function getAllDatas()
   {
-    $pId = $pId ?? self::getCurrentPId();
+    return $this->getAllDatasForPId(self::getCurrentPId());
+  }
+
+  private function getAllDatasForPId($pId)
+  {
     $scenario = Scenario::get();
     $campaign = Globals::isCampaign() ? Globals::getCampaign() : null;
     return [

@@ -35,7 +35,7 @@ trait ConfirmRestartTrait
     Board::init();
 
     // Refresh interface
-    $datas = $this->getAllDatas(-1);
+    $datas = $this->getAllDatasForPId(-1);
     unset($datas['prefs']);
     unset($datas['discard']);
     unset($datas['scenario']);
