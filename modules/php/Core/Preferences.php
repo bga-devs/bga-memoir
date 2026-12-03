@@ -20,10 +20,12 @@ class Preferences extends \M44\Helpers\DB_Manager
    */
   public static function setupNewGame($players, $prefs)
   {
-    // Load user preferences
-    include dirname(__FILE__) . '/../../../gameoptions.inc.php';
-
-    $preferences = $game_preferences;
+    $preferences = \json_decode(
+      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.jsonc'),
+      true,
+      512,
+      \JSON_THROW_ON_ERROR
+    );
     $values = [];
     foreach ($preferences as $id => $data) {
       $defaultValue = $data['default'] ?? array_keys($data['values'])[0];
@@ -49,11 +51,13 @@ class Preferences extends \M44\Helpers\DB_Manager
    */
   public static function checkExistence()
   {
-    // Load user preferences
-    include dirname(__FILE__) . '/../../../gameoptions.inc.php';
-
     $playerIds = array_keys(Game::get()->loadPlayersBasicInfos());
-    $preferences = $game_preferences;
+    $preferences = \json_decode(
+      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.jsonc'),
+      true,
+      512,
+      \JSON_THROW_ON_ERROR
+    );
     $values = [];
     foreach ($preferences as $id => $data) {
       $defaultValue = $data['default'] ?? array_keys($data['values'])[0];

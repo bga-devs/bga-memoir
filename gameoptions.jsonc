@@ -1,0 +1,771 @@
+{
+    "100": {
+        "name": "Duration",
+        "values": {
+            "1": {
+                "name": "2 ways",
+                "description": "The scenario will be played twice, switching the sides"
+            },
+            "2": {
+                "name": "1 way",
+                "tmdisplay": "[1 way]",
+                "description": "The scenario will only be played once",
+                "alpha": true
+            }
+        }
+    },
+    "101": {
+        "name": "Mode",
+        "values": {
+            "1": {
+                "name": "Standard",
+                "description": "Standard 1v1 mode"
+            },
+            "2": {
+                "name": "Breakthrough",
+                "tmdisplay": "BKT",
+                "description": "Breakthrough scenario"
+            },
+            "4": {
+                "name": "Campaign Mode",
+                "tmdisplay": "Campaign Mode",
+                "description": "Standard 1v1 Campaign mode",
+                "alpha": true
+            }
+        },
+        "startcondition": {
+            "1": [
+                {
+                    "type": "maxplayers",
+                    "value": 2,
+                    "message": "Only Overlord mode can be played in teams"
+                }
+            ],
+            "2": [
+                {
+                    "type": "maxplayers",
+                    "value": 2,
+                    "message": "Only Overlord mode can be played in teams"
+                }
+            ],
+            "4": [
+                {
+                    "type": "maxplayers",
+                    "value": 2,
+                    "message": "Only Overlord mode can be played in teams"
+                }
+            ]
+        }
+    },
+    "102": {
+        "name": "Scenario type",
+        "values": {
+            "1": {
+                "name": "Official",
+                "description": "Official DaysOfWonder scenario"
+            },
+            "2": {
+                "name": "From the front",
+                "tmdisplay": "[fan-made]",
+                "description": "Loading a m44 scenario made with the editor",
+                "alpha": true,
+                "premium": true
+            }
+        }
+    },
+    "103": {
+        "name": "Scenario",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 101,
+                "value": 1
+            },
+            {
+                "type": "otheroptionisnot",
+                "id": 102,
+                "value": 2
+            }
+        ],
+        "values": {
+            "0": {
+                "name": "Random",
+                "tmdisplay": "[Random]",
+                "premium": true
+            },
+            "2": {
+                "name": "[BB] [2] Pegasus Bridge",
+                "tmdisplay": "[2]",
+                "description": "Pegasus Bridge"
+            },
+            "3": {
+                "name": "[BB] [3] Sainte-Mère-Eglise",
+                "tmdisplay": "[3]",
+                "description": "Sainte-Mère-Eglise"
+            },
+            "4": {
+                "name": "[BB] [4] Sword Beach",
+                "tmdisplay": "[4]",
+                "description": "Sword Beach",
+                "premium": true
+            },
+            "5": {
+                "name": "[BB] [5] Mont Mouchet",
+                "tmdisplay": "[5]",
+                "description": "Mont Mouchet"
+            },
+            "7": {
+                "name": "[BB] [7] Pointe-du-Hoc",
+                "tmdisplay": "[7]",
+                "description": "Pointe-du-Hoc"
+            },
+            "11": {
+                "name": "[BB] [11] First Assault Wave",
+                "tmdisplay": "[11]",
+                "description": "First Assault Wave"
+            },
+            "15": {
+                "name": "[BB] [15] Operation Cobra",
+                "tmdisplay": "[15]",
+                "description": "Operation Cobra",
+                "premium": true
+            },
+            "16": {
+                "name": "[BB] [16] Counter-attack on Mortain",
+                "tmdisplay": "[16]",
+                "description": "Counter-attack on Mortain"
+            },
+            "17": {
+                "name": "[BB] [17] Villers-Bocage",
+                "tmdisplay": "[17]",
+                "description": "Villers-Bocage"
+            },
+            "18": {
+                "name": "[BB] [18] Montélimar",
+                "tmdisplay": "[18]",
+                "description": "Montélimar",
+                "premium": true
+            },
+            "19": {
+                "name": "[BB] [19] Vassieux",
+                "tmdisplay": "[19]",
+                "description": "Vassieux",
+                "premium": true
+            },
+            "20": {
+                "name": "[BB] [20] St Vith",
+                "tmdisplay": "[20]",
+                "description": "St Vith",
+                "premium": true
+            },
+            "22": {
+                "name": "[BB] [22] Liberation of Paris",
+                "tmdisplay": "[22]",
+                "description": "Liberation of Paris"
+            },
+            "23": {
+                "name": "[BB] [23] Toulon",
+                "tmdisplay": "[23]",
+                "description": "Toulon",
+                "premium": true
+            },
+            "24": {
+                "name": "[BB] [24] Arracourt",
+                "tmdisplay": "[24]",
+                "description": "Arracourt",
+                "premium": true
+            },
+            "25": {
+                "name": "[BB] [25] Arnhem Bridge",
+                "tmdisplay": "[25]",
+                "description": "Arnhem Bridge"
+            },
+            "29": {
+                "name": "[BB] [29] Saverne Gap",
+                "tmdisplay": "[29]",
+                "description": "Saverne Gap",
+                "premium": true
+            },
+            "1302": {
+                "name": "[TP] [1302] Nijmegen Bridges",
+                "tmdisplay": "[1302]",
+                "description": "Nijmegen Bridges",
+                "premium": true,
+                "alpha": true
+            },
+            "1311": {
+                "name": "[EF] [1311] Bug River",
+                "tmdisplay": "[1311]",
+                "description": "Bug River",
+                "premium": true
+            },
+            "1325": {
+                "name": "[EF] [1325] Gates of Moscow",
+                "tmdisplay": "[1325]",
+                "description": "Gates of Moscow",
+                "premium": true
+            },
+            "1340": {
+                "name": "[TP] [1340] Across the River Roer",
+                "tmdisplay": "[1340]",
+                "description": "Across the River Roer",
+                "premium": true
+            },
+            "1346": {
+                "name": "[TP] [1346] Knightsbridge",
+                "tmdisplay": "[1346]",
+                "description": "Knightsbridge",
+                "premium": true
+            },
+            "1365": {
+                "name": "[EF] [1365] Ponyri",
+                "tmdisplay": "[1365]",
+                "description": "Ponyri",
+                "premium": true
+            },
+            "1407": {
+                "name": "[EF] [1407] Red Barricades Factory",
+                "tmdisplay": "[1407]",
+                "description": "Red Barricades Factory",
+                "premium": true
+            },
+            "1409": {
+                "name": "[EF] [1409] Suomussalmi",
+                "tmdisplay": "[1409]",
+                "description": "Suomussalmi",
+                "premium": true
+            },
+            "1433": {
+                "name": "[EF] [1433] Breakout at Klin",
+                "tmdisplay": "[1433]",
+                "description": "Breakout at Klin",
+                "premium": true
+            },
+            "1434": {
+                "name": "[EF] [1434] Breakout to Lisyanka",
+                "tmdisplay": "[1434]",
+                "description": "Breakout to Lisyanka",
+                "premium": true
+            },
+            "1412": {
+                "name": "[PT] [1412] Matanikau River",
+                "tmdisplay": "[1412]",
+                "description": "Matanikau River",
+                "premium": true
+            },
+            "1413": {
+                "name": "[PT] [1413] Slopes of Mount Austen",
+                "tmdisplay": "[1413]",
+                "description": "Slopes of Mount Austen",
+                "premium": true
+            },
+            "1483": {
+                "name": "[PT] [1483] The Meat Grinder",
+                "tmdisplay": "[1483]",
+                "description": "The Meat Grinder",
+                "premium": true
+            },
+            "1487": {
+                "name": "[PT] [1487] Guam Landings",
+                "tmdisplay": "[1487]",
+                "description": "Guam Landings",
+                "premium": true
+            },
+            "1488": {
+                "name": "[PT] [1488] Japanese Counterattack",
+                "tmdisplay": "[1488]",
+                "description": "Japanese Counterattack",
+                "premium": true
+            },
+            "1518": {
+                "name": "[PT] [1518] Sugar Loaf and Half Moon",
+                "tmdisplay": "[1518]",
+                "description": "Sugar Loaf and Half Moon",
+                "premium": true
+            },
+            "1558": {
+                "name": "[BB] [1558] Hill 112",
+                "tmdisplay": "[1558]",
+                "description": "Hill 112",
+                "premium": true
+            },
+            "1599": {
+                "name": "[PT] [1599] Wake Island",
+                "tmdisplay": "[1599]",
+                "description": "Wake Island",
+                "premium": true
+            },
+            "1324": {
+                "name": "[MT] [1324] Dug in at Sidi Omar",
+                "tmdisplay": "[1324]",
+                "description": "Dug in at Sidi Omar",
+                "premium": true
+            },
+            "4085": {
+                "name": "[BB] [4085] Wittmann's Final Battle",
+                "tmdisplay": "[4085]",
+                "description": "[4085] Wittmann's Final Battle",
+                "premium": true
+            },
+            "4086": {
+                "name": "[BB] [4086] Opportunity at Falaise",
+                "tmdisplay": "[4086]",
+                "description": "[4086] Opportunity at Falaise",
+                "premium": true
+            },
+            "4087": {
+                "name": "[BB] [4087] Drive On Caen",
+                "tmdisplay": "[4087]",
+                "description": "Drive On Caen",
+                "premium": true
+            },
+            "4088": {
+                "name": "[BB] [4088] Pushing Through Caen",
+                "tmdisplay": "[4088]",
+                "description": "Pushing Through Caen",
+                "premium": true
+            },
+            "4089": {
+                "name": "[BB] [4089] Night Withdrawal",
+                "tmdisplay": "[4089]",
+                "description": "Night Withdrawal",
+                "premium": true
+            },
+            "4090": {
+                "name": "[BB] [4090] Closing The Gap",
+                "tmdisplay": "[4090]",
+                "description": "Closing The Gap",
+                "premium": true
+            },
+            "4152": {
+                "name": "[BB] [4152] Panzer Lehr Counter Attack",
+                "tmdisplay": "[4152]",
+                "description": "Panzer Lehr Counter Attack",
+                "premium": true
+            },
+            "4155": {
+                "name": "[EF] [4155] Pruzana",
+                "tmdisplay": "[4155]",
+                "description": "Pruzana",
+                "premium": true
+            },
+            "4172": {
+                "name": "[BB] [4172] Martinville Ridge",
+                "tmdisplay": "[4172]",
+                "description": "Martinville Ridge",
+                "premium": true
+            },
+            "4185": {
+                "name": "[BB] [4185] Capturing the Crossing",
+                "tmdisplay": "[4185]",
+                "description": "Capturing the Crossing",
+                "premium": true
+            },
+            "4186": {
+                "name": "[BB] [4186] Withdrawal from Hill 112",
+                "tmdisplay": "[4186]",
+                "description": "Withdrawal from Hill 112",
+                "premium": true
+            },
+            "4187": {
+                "name": "[BB] [4187] Securing the flank",
+                "tmdisplay": "[4187]",
+                "description": "Securing the flank",
+                "premium": true
+            },
+            "4230": {
+                "name": "[MT] [4230] Flanking Maneuver at Bir Hakeim",
+                "tmdisplay": "[4230]",
+                "description": "Flanking Maneuver at Bir Hakeim",
+                "premium": true
+            },
+            "4231": {
+                "name": "[MT] [4231] Panzers versus Grants",
+                "tmdisplay": "[4231]",
+                "description": "Panzers versus Grants",
+                "premium": true
+            },
+            "4232": {
+                "name": "[MT] [4232] 1st Armoured to the rescue",
+                "tmdisplay": "[4232]",
+                "description": "1st Armoured to the rescue",
+                "premium": true
+            },
+            "4237": {
+                "name": "[MT] [4237] Into the Cauldron",
+                "tmdisplay": "[4237]",
+                "description": "Into the Cauldron",
+                "premium": true
+            },
+            "4241": {
+                "name": "[MT] [4241] Escape via the Coastal Road",
+                "tmdisplay": "[4241]",
+                "description": "Escape via the Coastal Road",
+                "premium": true
+            },
+            "4245": {
+                "name": "[MT] [4245] Hellfire Pass",
+                "tmdisplay": "[4245]",
+                "description": "Hellfire Pass",
+                "premium": true
+            },
+            "4246": {
+                "name": "[MT] [4246] Sidi Rezegh Airfield",
+                "tmdisplay": "[4246]",
+                "description": "Sidi Rezegh Airfield",
+                "premium": true
+            },
+            "4258": {
+                "name": "[BB] [4258] Mont Pinçon",
+                "tmdisplay": "[4258]",
+                "description": "Mont Pinçon",
+                "premium": true
+            },
+            "4272": {
+                "name": "[BB] [4272] Saint-Martin and Bull Bridge",
+                "tmdisplay": "[4272]",
+                "description": "Saint-Martin and Bull Bridge",
+                "premium": true
+            },
+            "42": {
+                "name": "[EX] [42] Utah Beach",
+                "tmdisplay": "[42]",
+                "description": "Utah Beach"
+            },
+            "1290": {
+                "name": "[EX] [1290] Counter-Attack at Arras",
+                "tmdisplay": "[1290]",
+                "description": "Counter-Attack at Arras"
+            },
+            "1312": {
+                "name": "[EX] [1312] Lipovec",
+                "tmdisplay": "[1312]",
+                "description": "Lipovec"
+            },
+            "3465": {
+                "name": "[EX] [3465] Bloody Ridge",
+                "tmdisplay": "[3465]",
+                "description": "Bloody Ridge"
+            },
+            "6749": {
+                "name": "[EX] [6749] Juno Beach",
+                "tmdisplay": "[6749]",
+                "description": "Juno Beach"
+            },
+            "7269": {
+                "name": "[EX] [7269] Gallabat & Metemma",
+                "tmdisplay": "[7269]",
+                "description": "Gallabat & Metemma"
+            },
+            "7271": {
+                "name": "[EX] [7271] Twin Villages",
+                "tmdisplay": "[7271]",
+                "description": "Twin Villages"
+            },
+            "7272": {
+                "name": "[EX] [7272] Tunisia",
+                "tmdisplay": "[7272]",
+                "description": "Tunisia"
+            },
+            "8043": {
+                "name": "[EX] [8043] Battle of Warsaw",
+                "tmdisplay": "[8043]",
+                "description": "Battle of Warsaw"
+            },
+            "8044": {
+                "name": "[EX] [8044] Rzhev",
+                "tmdisplay": "[8044]",
+                "description": "Rzhev"
+            },
+            "8708": {
+                "name": "[EX] [8708] Operation Spring",
+                "tmdisplay": "[8708]",
+                "description": "Operation Spring"
+            },
+            "9579": {
+                "name": "[EX] [9579] Operation Goodwood",
+                "tmdisplay": "[9579]",
+                "description": "Operation Goodwood"
+            },
+            "9596": {
+                "name": "[EX] [9596] Gold Beach",
+                "tmdisplay": "[9596]",
+                "description": "Gold Beach"
+            },
+            "9956": {
+                "name": "[EX] [9956] Braskir Offensive",
+                "tmdisplay": "[9956]",
+                "description": "Braskir Offensive"
+            },
+            "12449": {
+                "name": "[EX] [12449] Rzhev, The Meat Grinder",
+                "tmdisplay": "[12449]",
+                "description": "Rzhev, The Meat Grinder"
+            },
+            "12493": {
+                "name": "[EX] [12493] Bastogne Corridor East",
+                "tmdisplay": "[12493]",
+                "description": "Bastogne Corridor East"
+            },
+            "12494": {
+                "name": "[EX] [12494] Bastogne Corridor West",
+                "tmdisplay": "[12494]",
+                "description": "Bastogne Corridor West"
+            },
+            "12496": {
+                "name": "[EX] [12496] Battle of Kalatch",
+                "tmdisplay": "[12496]",
+                "description": "Battle of Kalatch"
+            },
+            "12498": {
+                "name": "[EX] [12498] [Normandy] Bretel Wood",
+                "tmdisplay": "[12498]",
+                "description": "[Normandy] Bretel Wood"
+            },
+            "12500": {
+                "name": "[EX] [12500] Clearing Matanikau River",
+                "tmdisplay": "[12500]",
+                "description": "Clearing Matanikau River"
+            },
+            "12504": {
+                "name": "[EX] [12504] Mignano Monte Lungo",
+                "tmdisplay": "[12504]",
+                "description": "Mignano Monte Lungo"
+            },
+            "12505": {
+                "name": "[EX] [12505] Moyland Wood",
+                "tmdisplay": "[12505]",
+                "description": "Moyland Wood"
+            },
+            "12506": {
+                "name": "[EX] [12506] Russian Breakout",
+                "tmdisplay": "[12506]",
+                "description": "Russian Breakout"
+            },
+            "12507": {
+                "name": "[EX] [12507] Strasbourg",
+                "tmdisplay": "[12507]",
+                "description": "Strasbourg"
+            },
+            "12508": {
+                "name": "[EX] [12508] Tenaru",
+                "tmdisplay": "[12508]",
+                "description": "Tenaru"
+            },
+            "12509": {
+                "name": "[EX] [12509] [Normandy] Vaumicel Manor",
+                "tmdisplay": "[12509]",
+                "description": "[Normandy] Vaumicel Manor"
+            }
+        }
+    },
+    "104": {
+        "name": "Scenario",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 101,
+                "value": 2
+            },
+            {
+                "type": "otheroptionisnot",
+                "id": 102,
+                "value": 2
+            }
+        ],
+        "values": {
+            "0": {
+                "name": "Random",
+                "tmdisplay": "[Random]",
+                "premium": true
+            },
+            "3129": {
+                "name": "[3129] Operation Crusader",
+                "tmdisplay": "[3129]",
+                "description": "Operation Crusader",
+                "premium": true
+            },
+            "3496": {
+                "name": "[3496] Breakthrough to Gembloux",
+                "tmdisplay": "[3496]",
+                "description": "Breakthrough to Gembloux",
+                "premium": true
+            },
+            "4000": {
+                "name": "[4000] The Tatsinskaya Raid",
+                "tmdisplay": "[4000]",
+                "description": "The Tatsinskaya Raid",
+                "premium": true
+            },
+            "4625": {
+                "name": "[4625] Coldstream Hill",
+                "tmdisplay": "[4625]",
+                "description": "Coldstream Hill",
+                "premium": true
+            },
+            "4643": {
+                "name": "[4643] Battle of Abbeville",
+                "tmdisplay": "[4643]",
+                "description": "Battle of Abbeville",
+                "premium": true
+            },
+            "5142": {
+                "name": "[5142] Counter-attack of the BEF",
+                "tmdisplay": "[5142]",
+                "description": "Counter-attack of the BEF",
+                "premium": true
+            },
+            "6367": {
+                "name": "[6367] Sword Beach",
+                "tmdisplay": "[6367]",
+                "description": "Sword Beach",
+                "premium": true
+            },
+            "6370": {
+                "name": "[6370] Battle of Alam el Halfa",
+                "tmdisplay": "[6370]",
+                "description": "Battle of Alam el Halfa",
+                "premium": true
+            },
+            "6687": {
+                "name": "[6687] Drop in the night 82nd",
+                "tmdisplay": "[6370]",
+                "description": "Drop in the night 82nd",
+                "premium": true
+            },
+            "18261": {
+                "name": "[18261] [Ukraine] Soviet raid on Grigorevka",
+                "tmdisplay": "[18261]",
+                "description": "[Ukraine] Soviet raid on Grigorevka",
+                "premium": true
+            }
+        }
+    },
+    "105": {
+        "name": "Scenario",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 101,
+                "value": 3
+            },
+            {
+                "type": "otheroptionisnot",
+                "id": 102,
+                "value": 2
+            }
+        ],
+        "values": {
+            "13": {
+                "name": "[13] Omaha Beach Overlord",
+                "tmdisplay": "[13]",
+                "description": "Omaha Beach Overlord",
+                "premium": true
+            },
+            "1367": {
+                "name": "[1367] Prokhorovka Overlord",
+                "tmdisplay": "[1367]",
+                "description": "Prokhorovka Overlord",
+                "premium": true
+            },
+            "1517": {
+                "name": "[1517] Peleliu Landings Overlord",
+                "tmdisplay": "[1517]",
+                "description": "Peleliu Landings Overlord",
+                "premium": true
+            }
+        }
+    },
+    "108": {
+        "name": "Campaign",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 101,
+                "value": 4
+            },
+            {
+                "type": "otheroptionisnot",
+                "id": 102,
+                "value": 2
+            }
+        ],
+        "values": {
+            "40001": {
+                "name": "[CB1] [1] Small Campaign Flanking Caen",
+                "tmdisplay": "[1]",
+                "description": "Small Campaign Flanking Caen",
+                "premium": true
+            },
+            "40002": {
+                "name": "[CB1] [2] Small Campaign The Breakout",
+                "tmdisplay": "[2]",
+                "description": "Small Campaign The Breakout",
+                "premium": true
+            },
+            "40003": {
+                "name": "[CB1] [3] Small Campaign Taking Caen",
+                "tmdisplay": "[3]",
+                "description": "Small Campaign Taking Caen",
+                "premium": true
+            },
+            "40004": {
+                "name": "[CB1] [4] Small Campaign Early Falaise",
+                "tmdisplay": "[4]",
+                "description": "Small Campaign Early Falaise",
+                "premium": true
+            },
+            "40005": {
+                "name": "[CB1] [5] Small Campaign Falaise",
+                "tmdisplay": "[5]",
+                "description": "Small Campaign Falaise",
+                "premium": true
+            }
+        }
+    },
+    "107": {
+        "name": "Scenario source",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 102,
+                "value": 2
+            }
+        ],
+        "values": {
+            "0": {
+                "name": "Days of Wonders database",
+                "description": "Days of Wonders database"
+            },
+            "1": {
+                "name": "M44 file",
+                "tmdisplay": "[m44]",
+                "description": "Uploading a m44 file made with the editor"
+            }
+        }
+    },
+    "106": {
+        "name": "Side of the first player at the table",
+        "displaycondition": [
+            {
+                "type": "otheroption",
+                "id": 100,
+                "value": 2
+            }
+        ],
+        "values": {
+            "0": {
+                "name": "Random",
+                "description": "Random"
+            },
+            "1": {
+                "name": "Allies",
+                "tmdisplay": "[Allies]"
+            },
+            "2": {
+                "name": "Axis",
+                "tmdisplay": "[Axis]"
+            }
+        }
+    }
+}

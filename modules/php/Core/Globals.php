@@ -226,8 +226,13 @@ class Globals extends \M44\Helpers\DB_Manager
       $scenarioId = Globals::isOfficialScenario() ? $options[OPTION_MODE + 1 + $options[OPTION_MODE]] : -1;
       
       if ($scenarioId == 0) {
-        include_once dirname(__FILE__) . '/../../../gameoptions.inc.php';
-        $ids = $game_options[OPTION_MODE + 1 + $options[OPTION_MODE]]['values'];
+        $gameOptions = \json_decode(
+          \file_get_contents(dirname(__FILE__) . '/../../../gameoptions.jsonc'),
+          true,
+          512,
+          \JSON_THROW_ON_ERROR
+        );
+        $ids = $gameOptions[OPTION_MODE + 1 + $options[OPTION_MODE]]['values'];
         unset($ids[0]);
         $scenarioId = array_rand($ids, 1);
       }

@@ -31,8 +31,6 @@ $swdNamespaceAutoload = function ($class) {
 };
 spl_autoload_register($swdNamespaceAutoload, true, true);
 
-require_once APP_GAMEMODULE_PATH . 'module/table/table.game.php';
-
 use M44\Core\Globals;
 use M44\Core\Preferences;
 use M44\Core\Notifications;
@@ -46,7 +44,7 @@ use M44\Managers\Units;
 use M44\Board;
 use M44\Scenario;
 
-class memoir extends Table
+class memoir extends Bga\GameFramework\Table
 {
   use M44\DebugTrait;
   use M44\States\LoadScenarioTrait;
@@ -82,11 +80,6 @@ class memoir extends Table
     return self::$instance;
   }
 
-  protected function getGameName()
-  {
-    return 'memoir';
-  }
-
   /*
    * setupNewGame:
    */
@@ -104,7 +97,7 @@ class memoir extends Table
   /*
    * getAllDatas:
    */
-  public function getAllDatas()
+  public function getAllDatas(): array
   {
     return $this->getAllDatasForPId(self::getCurrentPId());
   }

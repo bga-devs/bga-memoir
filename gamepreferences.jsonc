@@ -1,0 +1,29 @@
+{
+    "103": {
+        "name": "Turn confirmation",
+        "needReload": false,
+        "values": {
+            "1": {
+                "name": "Enabled with timer"
+            },
+            "2": {
+                "name": "Enabled"
+            },
+            "0": {
+                "name": "Disabled"
+            }
+        }
+    },
+    "150": {
+        "name": "Auto-pass react if no Ambush in hand",
+        "needReload": false,
+        "values": {
+            "0": {
+                "name": "Disabled"
+            },
+            "1": {
+                "name": "Enabled"
+            }
+        }
+    }
+}
