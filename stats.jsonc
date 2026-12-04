@@ -1,0 +1,196 @@
+/**
+ *------
+ * BGA framework: © Gregory Isabelli <gisabelli@boardgamearena.com> & Emmanuel Colin <ecolin@boardgamearena.com>
+ * memoir implementation : ©  Timothée Pecatte <timothée.pecatte@gmail.com>, Vincent Toper <vincent.toper@gmail.com>
+ *
+ * This code has been produced on the BGA studio platform for use on http://boardgamearena.com.
+ * See http://en.boardgamearena.com/#!doc/Studio for more information.
+ * -----
+ *
+ * stats.jsonc
+ *
+ * memoir game statistics description
+ *
+ */
+{
+  "table": {
+    "scenarioId": {
+      "id": 200,
+      "name": "ID of scenario played",
+      "type": "int"
+    }
+  },
+
+  "value_labels": {
+    "10": {
+      "0": "Allies",
+      "1": "Axis"
+    },
+    "30": {
+      "0": "Allies",
+      "1": "Axis"
+    },
+    "11": {
+      "0": "Loser",
+      "1": "Winner"
+    },
+    "31": {
+      "0": "Loser",
+      "1": "Winner"
+    }
+  },
+
+  "player": {
+    "teamRound1": {
+      "id": 10,
+      "name": "Round 1: played side",
+      "type": "int"
+    },
+    "statusRound1": {
+      "id": 11,
+      "name": "Round 1: status",
+      "type": "int"
+    },
+    "medalRound1": {
+      "id": 12,
+      "name": "Round 1: earned medals",
+      "type": "int"
+    },
+    "infUnitRound1": {
+      "id": 13,
+      "name": "Round 1: killed infantry units",
+      "type": "int"
+    },
+    "armorUnitRound1": {
+      "id": 14,
+      "name": "Round 1: killed armor units",
+      "type": "int"
+    },
+    "artilleryUnitRound1": {
+      "id": 15,
+      "name": "Round 1: killed artillery units",
+      "type": "int"
+    },
+    "otherUnitRound1": {
+      "id": 20,
+      "name": "Round 1: killed other units",
+      "type": "int"
+    },
+    "infFigRound1": {
+      "id": 16,
+      "name": "Round 1: killed infantry figures",
+      "type": "int"
+    },
+    "armorFigRound1": {
+      "id": 17,
+      "name": "Round 1: killed armor figures",
+      "type": "int"
+    },
+    "artilleryFigRound1": {
+      "id": 18,
+      "name": "Round 1: killed artillery figures",
+      "type": "int"
+    },
+    "otherFigRound1": {
+      "id": 19,
+      "name": "Round 1: killed other figures",
+      "type": "int"
+    },
+    // Example: commented-out campaign statistics from the first round.
+    // "campaign1medalRound1": { "id": 60, "name": "Round 1: scenario 1 earned medals", "type": "int" },
+    // "campaign2medalRound1": { "id": 61, "name": "Round 1: scenario 2 earned medals", "type": "int" },
+    // "campaign3medalRound1": { "id": 62, "name": "Round 1: scenario 3 earned medals", "type": "int" },
+    // "campaign4medalRound1": { "id": 63, "name": "Round 1: scenario 4 earned medals", "type": "int" },
+    // "campaignTotalMedalRound1": { "id": 80, "name": "Round 1: campaign total earned medals", "type": "int" },
+    // "campaignObjectivesRound1": { "id": 81, "name": "Round 1: campaign earned objectives medals", "type": "int" },
+    // "campaignObjectivesTrackBonusRound1": { "id": 82, "name": "Round 1: campaign objectives medals bonus", "type": "int" },
+    // "campaignVictoryPointsRound1": { "id": 83, "name": "Round 1: campaign total victory points", "type": "int" },
+
+    "teamRound2": {
+      "id": 30,
+      "name": "Round 2: played side",
+      "type": "int"
+    },
+    "statusRound2": {
+      "id": 31,
+      "name": "Round 2: status",
+      "type": "int"
+    },
+    "medalRound2": {
+      "id": 32,
+      "name": "Round 2: earned medals",
+      "type": "int"
+    },
+    "infUnitRound2": {
+      "id": 33,
+      "name": "Round 2: killed infantry units",
+      "type": "int"
+    },
+    "armorUnitRound2": {
+      "id": 34,
+      "name": "Round 2: killed armor units",
+      "type": "int"
+    },
+    "artilleryUnitRound2": {
+      "id": 35,
+      "name": "Round 2: killed artillery units",
+      "type": "int"
+    },
+    "otherUnitRound2": {
+      "id": 40,
+      "name": "Round 2: killed other units",
+      "type": "int"
+    },
+    "infFigRound2": {
+      "id": 36,
+      "name": "Round 2: killed infantry figures",
+      "type": "int"
+    },
+    "armorFigRound2": {
+      "id": 37,
+      "name": "Round 2: killed armor figures",
+      "type": "int"
+    },
+    "artilleryFigRound2": {
+      "id": 38,
+      "name": "Round 2: killed artillery figures",
+      "type": "int"
+    },
+    "otherFigRound2": {
+      "id": 39,
+      "name": "Round 2: killed other figures",
+      "type": "int"
+    },
+
+    "diceCount": {
+      "id": 50,
+      "name": "Number of dice rolled",
+      "type": "int"
+    },
+    "diceInf": {
+      "id": 51,
+      "name": "Number of infantry dice obtained",
+      "type": "int"
+    },
+    "diceArmor": {
+      "id": 52,
+      "name": "Number of armor dice obtained",
+      "type": "int"
+    },
+    "diceGrenade": {
+      "id": 53,
+      "name": "Number of grenade dice obtained",
+      "type": "int"
+    },
+    "diceStar": {
+      "id": 54,
+      "name": "Number of star dice obtained",
+      "type": "int"
+    },
+    "diceFlag": {
+      "id": 55,
+      "name": "Number of flag dice obtained",
+      "type": "int"
+    }
+  }
+}
