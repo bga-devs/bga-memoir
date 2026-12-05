@@ -25,7 +25,7 @@ trait MoveUnitsTrait
     $args['actionCount'] = Globals::getActionCount();
 
     // Clear attack highlights for second move of BehindEnemyLines
-    if ($this->gamestate->state_id() == \ST_MOVE_AGAIN) {
+    if ($this->gamestate->getCurrentMainStateId() == \ST_MOVE_AGAIN) {
       foreach ($args['units'] as &$cells) {
         foreach ($cells as &$cell) {
           $cell['canAttack'] = false;
@@ -41,8 +41,8 @@ trait MoveUnitsTrait
     self::checkAction('actMoveUnit');
     Globals::incActionCount();
     $player = Players::getCurrent();
-    $desertMove = $this->gamestate->state()['name'] == 'desertMove' ? true : false;
-    if ($this->gamestate->state()['name'] == 'desertMove') {
+    $desertMove = $this->gamestate->getCurrentMainState()->name == 'desertMove';
+    if ($desertMove) {
       $args = $this->argsDesertMove();
     } else {
       $args = $this->argsMoveUnits($player, false);
@@ -170,7 +170,7 @@ trait MoveUnitsTrait
       Globals::setUnitMoved(9999);
     }
 
-    if ($this->gamestate->state()['name'] == 'desertMove') {
+    if ($this->gamestate->getCurrentMainState()->name == 'desertMove') {
       $this->nextState('overrun');
       return;
     }
@@ -189,7 +189,7 @@ trait MoveUnitsTrait
       Globals::incActionCount();
     }
 
-    if ($this->gamestate->state()['name'] == 'desertMove') {
+    if ($this->gamestate->getCurrentMainState()->name == 'desertMove') {
       $this->nextState('overrun');
       return;
     }

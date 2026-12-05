@@ -22,7 +22,7 @@ class Log extends \APP_DbObject
 {
   public static function enable()
   {
-    Globals::setLogState(Game::get()->gamestate->state_id());
+    Globals::setLogState(Game::get()->gamestate->getCurrentMainStateId());
     Game::get()->setGameStateValue('logging', 1);
   }
 
