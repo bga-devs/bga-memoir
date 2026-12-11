@@ -21,7 +21,7 @@ class Preferences extends \M44\Helpers\DB_Manager
   public static function setupNewGame($players, $prefs)
   {
     $preferences = \json_decode(
-      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.jsonc'),
+      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.json'),
       true,
       512,
       \JSON_THROW_ON_ERROR
@@ -53,7 +53,7 @@ class Preferences extends \M44\Helpers\DB_Manager
   {
     $playerIds = array_keys(Game::get()->loadPlayersBasicInfos());
     $preferences = \json_decode(
-      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.jsonc'),
+      \file_get_contents(dirname(__FILE__) . '/../../../gamepreferences.json'),
       true,
       512,
       \JSON_THROW_ON_ERROR
