@@ -227,7 +227,7 @@ class Globals extends \M44\Helpers\DB_Manager
       
       if ($scenarioId == 0) {
         $gameOptions = \json_decode(
-          \file_get_contents(dirname(__FILE__) . '/../../../gameoptions.jsonc'),
+          \file_get_contents(dirname(__FILE__) . '/../../../gameoptions.json'),
           true,
           512,
           \JSON_THROW_ON_ERROR
