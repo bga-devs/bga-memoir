@@ -72,7 +72,7 @@ trait MoveUnitsTrait
     // Move the unit
 
     $cell = $cells[$k];
-    if (is_null($cell['paths'])) {
+    if (empty($cell['paths'])) {
       throw new \BgaVisibleSystemException(
         'Should not happen. Please create a bug report at this exact point in the game with details on what you were trying to do'
       );
