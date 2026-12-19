@@ -56,7 +56,7 @@ $scenarios[40005] = [
                 2 => clienttranslate('We\'ve done it! Capturing the 7th must have rattled Jerry; the Germans are making desperate withdrawals all over France. We\'ll be celebrating in Berlin before Christmas!'),
             ],
             'general' => 'Montgomery',
-            'general_briefing' => clienttranslate('This is it! We have a plan that will strike at the heart of Jerry\'s presence in Normandy. We\'ve had them on the run and now it\'s the time to catch them. Let\'s go to it, Lads.\n\n        - General Montgomery'),                      
+            'general_briefing' => clienttranslate('This is it! We have a plan that will strike at the heart of Jerry\'s presence in Normandy. We\'ve had them on the run and now it\'s the time to catch them. Let\'s go to it, Lads.<br><br>        - General Montgomery'),                      
         ],
 
         'AXIS' => [
@@ -93,7 +93,7 @@ $scenarios[40005] = [
                 2 => clienttranslate('Excellent! Thans to you, Herr General, our forces have achieved a miraculous escape. Many of our best men have broken free of the Falaise Pocket. The 7th Army will live to fight another day.'),
             ],
             'general' => 'Von_Kluge',
-            'general_briefing' => clienttranslate('Although the Allies are relentless, they can bleed for ever. Continue to delay them, Herr General. We must make plans to get our forces out in good order. Reserves are at premium, so don\'t take any chances.\n\n        - Generalfeldmarschall Von Kluge'),        
+            'general_briefing' => clienttranslate('Although the Allies are relentless, they can bleed for ever. Continue to delay them, Herr General. We must make plans to get our forces out in good order. Reserves are at premium, so don\'t take any chances.<br><br>        - Generalfeldmarschall Von Kluge'),        
         ],
     ],
     'text' => [

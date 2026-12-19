@@ -56,7 +56,7 @@ $scenarios[40004] = [
                 2 => clienttranslate('Ha! You Made that look easy old man! It\'s as I thought. We have brought an early end to the fighting here. Just a matter of mopping up now!'),
             ],
             'general' => 'Montgomery',
-            'general_briefing' => clienttranslate('Operation Bluecoat is our chance to advance to Falaise and finally destroy the 7th German Army. If you press hard, I have no doubt that we will bring an early end to the fighting here in Normandy.\n\n        - General Montgomery'),                      
+            'general_briefing' => clienttranslate('Operation Bluecoat is our chance to advance to Falaise and finally destroy the 7th German Army. If you press hard, I have no doubt that we will bring an early end to the fighting here in Normandy.<br><br>        - General Montgomery'),                      
         ],
 
         'AXIS' => [
@@ -92,7 +92,7 @@ $scenarios[40004] = [
                 2 => clienttranslate('Though the Allies managed an unexpected breakthrough and captured many of our men. I know you attempted to make the most of it. I will talk to the Führer on your behalf...'),
             ],
             'general' => 'Von_Rundstedt',
-            'general_briefing' => clienttranslate('Herr General, wake up! The Allies are pushing on towards Falaise sooner than we expected! We didn\'t have much warning, so there aren\'t many reserves, but the Führer wants us to hold at all costs. Do what you can...\n\n        - Generalfeldmarschall Von Rundstedt'),        
+            'general_briefing' => clienttranslate('Herr General, wake up! The Allies are pushing on towards Falaise sooner than we expected! We didn\'t have much warning, so there aren\'t many reserves, but the Führer wants us to hold at all costs. Do what you can...<br><br>      - Generalfeldmarschall Von Rundstedt'),        
         ],
     ],
     'text' => [

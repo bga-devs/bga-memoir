@@ -56,7 +56,7 @@ $scenarios[40003] = [
                 2 => clienttranslate('Well done ! Caen is now behind us and we can get out into tank country. We can finally start using our numerical superiority to our advantage.'),
             ],
             'general' => 'Montgomery',
-            'general_briefing' => clienttranslate('Right, now comes the time to take Caen. If we\'re ever to fully break out of this bridgehead there is no way around it, you must strike at Caen head on. Fight through the objective!\n\n        - General Montgomery'),               
+            'general_briefing' => clienttranslate('Right, now comes the time to take Caen. If we\'re ever to fully break out of this bridgehead there is no way around it, you must strike at Caen head on. Fight through the objective!<br><br>        - General Montgomery'),               
         ],
         'AXIS' => [
             'reserve_tokens' => [
@@ -91,7 +91,7 @@ $scenarios[40003] = [
                     2 => clienttranslate('You made the Allies fight hard for the ground they gained. Good! They will think twice before trying to advance so swiftly again.'),
                 ],
             'general' => 'Von_Kluge',
-            'general_briefing' => clienttranslate('I\'m sure you you know how vital Caen is. This crossroad is the key to the Allies breaking out of the bridgehead and into the open grounds of France. We cannot allow their armor to break into the open or their sheer numbers will overhelm us. Delay the Allies as long as possible. And remember, our reserves are sparse. \n\n        - Generalfeldmarschall Von Kluge'),
+            'general_briefing' => clienttranslate('I\'m sure you you know how vital Caen is. This crossroad is the key to the Allies breaking out of the bridgehead and into the open grounds of France. We cannot allow their armor to break into the open or their sheer numbers will overhelm us. Delay the Allies as long as possible. And remember, our reserves are sparse. <br><br>        - Generalfeldmarschall Von Kluge'),
         ],
     ],
     'text' => [

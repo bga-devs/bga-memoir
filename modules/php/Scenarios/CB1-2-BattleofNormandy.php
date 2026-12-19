@@ -66,7 +66,7 @@ $scenarios[40002] = [
                 3 => clienttranslate('What was Hitler thinking? Well I\'m glad you put an end to that operation. While we lost some men here, it could have been much worse.'),
             ],
             'general' => 'Bradley',
-            'general_briefing' => clienttranslate('I know it\'s been hell getting through these hedgerows, boys, but I\'ve got a plan to get us out. Operation Cobra wiil see us finally break out into the open. The thing is we have to crack Saint-Lô first and I have early reports thta Panzer Lehr is starting an operation thta could put a hitch in our giddy-up. Get out there and stop them, then move on quick as you can to Saint-Lô!\n\n        - General Bradley'),
+            'general_briefing' => clienttranslate('I know it\'s been hell getting through these hedgerows, boys, but I\'ve got a plan to get us out. Operation Cobra wiil see us finally break out into the open. The thing is we have to crack Saint-Lô first and I have early reports thta Panzer Lehr is starting an operation thta could put a hitch in our giddy-up. Get out there and stop them, then move on quick as you can to Saint-Lô!<br><br>        - General Bradley'),
                 
         ],
         'AXIS' => [
@@ -111,7 +111,7 @@ $scenarios[40002] = [
                 3 => clienttranslate('Ha! It looks like our little gamble paid off. Hitler will be pleased. The Allied froces are many but puny against our fearless Wehrmacht!'),
             ],
             'general' => 'Von_Rundstedt',
-            'general_briefing' => clienttranslate('I\'m concerned about the American forces making progress on our flank, so I\'ve shifted Panzer Lehr to your command. Make good use of them. Hitler is insisting on a massive counter-attack and we must be in good standing when the order comes. For the Führer!\n\n        - Generalfeldmarschall Von Rundstedt'),       
+            'general_briefing' => clienttranslate('I\'m concerned about the American forces making progress on our flank, so I\'ve shifted Panzer Lehr to your command. Make good use of them. Hitler is insisting on a massive counter-attack and we must be in good standing when the order comes. For the Führer!<br><br>        - Generalfeldmarschall Von Rundstedt'),       
         ],
     ],
     'text' => [
